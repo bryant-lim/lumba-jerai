@@ -11,5 +11,5 @@ export class Radio {
     a.play().catch(e => { if (e.name !== 'AbortError') no(); });
   }
   stop() { clearTimeout(this.to); const a = this.a; this.a = null; if (a) { a.onerror = a.onplaying = a.onwaiting = null; a.pause(); a.removeAttribute('src'); a.load(); } this.g?.disconnect(); this.g = null; this.set('off'); }
-  update(inside, dist, mute) { if (!this.a) return; const v = (inside ? this.vol : this.vol * .16 / (1 + Math.max(0, dist - 5) * .12)) * (mute ? .35 : 1); if (this.g) { const n = this.snd.c.currentTime; this.g.gain.setTargetAtTime(v, n, .12); this.lp.frequency.setTargetAtTime(inside ? 9000 : 650, n, .12); } else this.a.volume = Math.min(1, v * this.snd.vol); } // through closed windows only the low end gets out
+  update(mute) { if (!this.a) return; const v = this.vol * (mute ? .35 : 1); if (this.g) this.g.gain.setTargetAtTime(v, this.snd.c.currentTime, .12); else this.a.volume = Math.min(1, v * this.snd.vol); } // same level and tone in every camera view; quieter only while paused
 }
