@@ -33,8 +33,9 @@ export class RouteMap {
     const f = this.fit(cv); if (!f) return; const [g, w, h, r] = f, v = o.v, fx = Math.sin(v.yaw), fz = Math.cos(v.yaw), S = Math.min(w, h); this.z = (this.z ?? 330) + ((300 + Math.min(Math.abs(v.vx), 30) * 7) - (this.z ?? 330)) * .04;
     const k = S / this.z, ox = w / 2, oy = h * .68, on = (x, z) => { const X = x - v.x, Z = z - v.z; return [ox + k * (-fz * X + fx * Z), oy - k * (fx * X + fz * Z)]; };
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = o.dark ? '#1e2825' : '#cdd9cd'; g.fillRect(0, 0, cv.width, cv.height); const e = on(0, 0); g.setTransform(-r * k * fz, -r * k * fx, r * k * fx, -r * k * fz, r * e[0], r * e[1]);
-    this.base(g, o.dark, k, o.route ? Math.max(o.route[0], v.s) : 0, o.route ? Math.min(o.route[1], v.s + 1200) : 0, !!o.route); g.setTransform(r, 0, 0, r, 0, 0);
-    const R = this.road, q = this.p; if (o.route) for (const s of o.gates || []) if (s > v.s && s < v.s + 900) { R.at(s, q); const [x, y] = on(q.x, q.z); this.flag(g, x, y, s === o.route[1]); }
+    const dn = o.route && o.route[1] < o.route[0], A = !o.route ? 0 : dn ? Math.max(o.route[1], v.s - 1200) : Math.max(o.route[0], v.s), B = !o.route ? 0 : dn ? Math.min(o.route[0], v.s) : Math.min(o.route[1], v.s + 1200); // the stretch still to drive
+    this.base(g, o.dark, k, A, B, !!o.route); g.setTransform(r, 0, 0, r, 0, 0);
+    const R = this.road, q = this.p; if (o.route) for (const s of o.gates || []) if ((dn ? v.s - s : s - v.s) > 0 && Math.abs(s - v.s) < 900) { R.at(s, q); const [x, y] = on(q.x, q.z); this.flag(g, x, y, s === o.route[1]); }
     for (const c of o.cars || []) { if (c.s < 0) continue; R.at(c.s, q); const d = -c.dir * 1.62, [x, y] = on(q.x - q.tz * d, q.z + q.tx * d); if (x < -4 || y < -4 || x > w + 4 || y > h + 4) continue; this.dot(g, x, y, 3.2, o.dark ? '#f2b84b' : '#c46a00'); }
     if (o.ghost) { const [x, y] = on(o.ghost.x, o.ghost.z); this.dot(g, x, y, 3.6, '#7b8794'); }
     this.arrow(g, ox, oy, 0, 1); this.north(g, w, h, fx, fz, o.dark);
@@ -47,7 +48,7 @@ export class RouteMap {
   arrow(g, x, y, a, k) { g.save(); g.translate(x, y); g.rotate(a); g.scale(k, k); g.beginPath(); g.moveTo(0, -9); g.lineTo(6.5, 7); g.lineTo(0, 3.6); g.lineTo(-6.5, 7); g.closePath(); g.lineJoin = 'round'; g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#d5121e'; g.fill(); g.restore(); }
   full(cv, o) {
     const f = this.fit(cv); if (!f) return; const [g, w, h, r] = f, [x0, z0, x1, z1] = this.box, k = Math.min((h - 34) / (z1 - z0), (w - 150) / (x1 - x0)), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, on = (x, z) => [w / 2 + k * (x - cx), h / 2 + k * (z - cz)], v = o.v, R = this.road, q = this.p;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = o.dark ? '#1e2825' : '#cdd9cd'; g.fillRect(0, 0, cv.width, cv.height); const e = on(0, 0); g.setTransform(r * k, 0, 0, r * k, r * e[0], r * e[1]); this.base(g, o.dark, k, o.route?.[0], o.route?.[1], !!o.route); g.setTransform(r, 0, 0, r, 0, 0);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = o.dark ? '#1e2825' : '#cdd9cd'; g.fillRect(0, 0, cv.width, cv.height); const e = on(0, 0); g.setTransform(r * k, 0, 0, r * k, r * e[0], r * e[1]); this.base(g, o.dark, k, Math.min(...o.route || [0]), Math.max(...o.route || [0]), !!o.route); g.setTransform(r, 0, 0, r, 0, 0);
     g.font = `600 13px ${F}`; g.textBaseline = 'middle'; const used = [[8, h - 36, 16 + Math.max(36, 1000 * k), h]]; // the scale bar's corner
     for (const z of ZONES) { R.at(z.s, q); const [x, y] = on(q.x, q.z), tw = g.measureText(z.n).width; this.dot(g, x, y, 3.6, BLUE); let best = null; // the side that covers least road and no other name
       for (const sd of [1, -1]) for (const dy of [0, -9, 9]) { const a = sd > 0 ? x + 9 : x - 9 - tw, b = y + dy; if (a < 4 || a + tw > w - 4 || b < 9 || b > h - 9) continue; let c = Math.abs(dy) * .3; for (const u of used) if (a < u[2] + 4 && a + tw > u[0] - 4 && b - 8 < u[3] && b + 8 > u[1]) c += 500; for (let i = 0; i < R.n; i += 12) { const [X, Y] = on(R.X[i], R.Z[i]); if (X > a - 2 && X < a + tw + 2 && Math.abs(Y - b) < 8) c += 4; } if (!best || c < best[0]) best = [c, a, b]; }

@@ -2,6 +2,8 @@
 
 A driving game on the real 12 km road up Gunung Jerai, Kedah, in a Perodua Bezza. English and Bahasa Melayu.
 
+Three modes: a time trial to the summit, a downhill race from the summit to the bottom, and free roam.
+
 **Play: https://lumba-jerai.aidaya.my**
 
 ## Running it
