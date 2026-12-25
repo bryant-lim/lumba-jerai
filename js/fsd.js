@@ -1,12 +1,12 @@
-// Self-driving: plans speed from real curvature, gradient, grip, visibility and
+// Self Drive: plans speed from real curvature, gradient, grip, visibility and
 // traffic, steers by pure pursuit. Also draws the lane view and the blue path.
 import * as THREE from 'three';
 import { clamp, lerp, smooth, damp, wrapPi, rng } from './util.js';
 import { Bezza, FA, RA, WR, TRACK, PAINTS, LAMP_Y, lampPair, aimLamps } from './car.js';
 import { Slider, racingLine, D as D0 } from './drift.js';
 export const PROFILES = [ // lateral g budget, cap km/h, braking, follow gap s
-  { n: 'Sloth', ay: 1.7, v: 42, b: 1.4, gap: 2.6, a: .35 }, { n: 'Chill', ay: 2.4, v: 55, b: 1.9, gap: 2.1, a: .5 }, { n: 'Standard', ay: 3.3, v: 70, b: 2.6, gap: 1.6, a: .75 },
-  { n: 'Hurry', ay: 4.6, v: 92, b: 3.6, gap: 1.2, a: 1 }, { n: 'Mad Max', ay: 12.5, v: 170, b: 6.5, gap: .9, a: 1, slide: true }];
+  { n: 'Snail', ay: 1.7, v: 42, b: 1.4, gap: 2.6, a: .35 }, { n: 'Relax', ay: 2.4, v: 55, b: 1.9, gap: 2.1, a: .5 }, { n: 'Standard', ay: 3.3, v: 70, b: 2.6, gap: 1.6, a: .75 },
+  { n: 'Swift', ay: 4.6, v: 92, b: 3.6, gap: 1.2, a: 1 }, { n: 'Insane', ay: 12.5, v: 170, b: 6.5, gap: .9, a: 1, slide: true }];
 export class Autopilot {
   constructor(road) { this.road = road; this.on = false; this.prof = 2; this.o = {}; this.vT = 0; this.path = []; this.lane = 1.62; this.int = 0; this.why = ''; this.pass = null; this.sig = 0; this.chk = 0; this.okT = 0; }
   engage(v) { this.on = true; this.pass = null; this.okT = 0; this.sig = 0; this.int = 0; this.dir = v.along >= 0 ? 1 : -1; this.offs = v.d; }
@@ -49,7 +49,7 @@ export class Autopilot {
     const P = this.path; for (let q = 0; q < 3; q++) for (const j of [0, 2]) { let u = P[0]?.[j]; for (let i = 1; i < P.length - 1; i++) { const c = P[i][j]; P[i][j] = (u + 2 * c + P[i + 1][j]) / 4; u = c; } } // the road is stored every 3 m: round off the joints
     return P;
   }
-  // Mad Max: the same speed plan and lane as every other profile, but drift.js drives, holding a slide through the bends
+  // Insane: the same speed plan and lane as every other profile, but drift.js drives, holding a slide through the bends
   slide(dt, v, env, inp, ayMax, bMax) {
     const dir = this.dir, sp = v.vx, D = this.slider ||= new Slider(this.road); this.sliding = Math.abs(v.beta) > .14; if (sp < 5 || !v.sen) { D.reset(); return null; }
     const near = env.cars.some(c => c.s > 0 && c.dir === -dir && (c.s - v.s) * dir > -6 && (c.s - v.s) * dir < 14 + (sp + c.v) * 2.4), ps = this.pass; // someone coming: straighten up and keep well left

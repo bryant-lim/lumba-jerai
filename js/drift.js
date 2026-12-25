@@ -1,4 +1,4 @@
-// Mad Max self-driving: drifts by planning ahead. Each step it tries a few dozen steering, power and handbrake plans on a copy of the
+// Insane mode of Self Drive: drifts by planning ahead. Each step it tries a few dozen steering, power and handbrake plans on a copy of the
 // car's own physics about a second into the future, and blends the ones that slide through the bend while keeping to the lane.
 import { clamp, lerp, smooth, wrapPi, rng } from './util.js';
 import { SPEC } from './physics.js';
