@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jerai Climb</title>
+<meta name="claude:search" content="A 3D driving and hill-climb racing game set on the real road up Gunung Jerai in Kedah, Malaysia, driven in a Perodua Bezza. Players race a time trial or free roam from the foot to the summit, with live or custom time and weather, drift mode, a Tesla-style self-driving mode with a blue path, drone and driver cameras, car colours, English and Bahasa Melayu, and a shareable photo card for each run. Also called: touge game, hill climb simulator, car game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D view of the road"></canvas>
+
+<div id="load"><div><h1>Jerai Climb</h1><p>12 km of real road, from Guar Chempedak at 21 m to the summit at 1,177 m.</p><div class="bar"><i id="lb"></i></div><p id="lt" data-nt role="status">Starting…</p></div></div>
+
+<section id="menu" hidden>
+  <header><div id="lang" data-nt><button data-l="en" aria-label="English">EN</button><button data-l="ms" aria-label="Bahasa Melayu">BM</button></div><h1>Jerai Climb</h1><p id="now" data-nt></p></header>
+  <nav id="tabs" role="tablist"></nav>
+  <div id="pane"></div>
+  <footer><button id="go" class="pri">Drive</button></footer>
+</section>
+
+<div id="hud" hidden>
+  <div id="card" class="off">
+    <div class="top"><div id="gear" data-nt><b data-g="P">P</b><b data-g="R">R</b><b data-g="N">N</b><b data-g="D">D</b></div><div class="spd"><span id="kmh" data-nt>0</span><small>km/h</small></div><div class="lim" aria-label="Speed limit"><span id="lim">60</span></div></div>
+    <div id="viz"></div>
+    <div class="fsd"><button id="fsd" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="2.4"/><path d="M3 11c4-1.6 14-1.6 18 0M10.4 14.2 8 20.2M13.6 14.2 16 20.2"/></svg><span id="fsdT" data-nt>Start Self-Driving</span><kbd data-nt>F</kbd></button>
+    <div class="prof"><button id="pm" aria-label="Slower driving profile">−<kbd data-nt>Q</kbd></button><span id="pn" data-nt>Standard</span><button id="pp" aria-label="Faster driving profile">+<kbd data-nt>E</kbd></button></div></div>
+  </div>
+  <div id="race" data-nt><div id="clock">0:00.000</div><div id="split"></div></div>
+  <div id="prog"><svg id="elev" viewBox="0 0 600 60" preserveAspectRatio="none"></svg><i id="dot"></i><div class="row" data-nt><span id="alt"></span><span id="place"></span><span id="left"></span></div></div>
+  <button id="map" aria-label="Open the route map"><canvas id="mapC"></canvas><kbd data-nt>G</kbd></button>
+  <div id="toast" data-nt role="status"></div><div id="drift" data-nt hidden><b></b><span></span></div>
+  <div id="dock"></div>
+  <div id="count" data-nt></div>
+  <div id="touch" hidden><div id="stick"><i></i></div><div id="pedals"><button id="tH">Hand&shy;brake</button><button id="tB">Brake</button><button id="tG">Go</button></div></div>
+</div>
+
+<div id="modal" hidden><div class="box" role="dialog" aria-modal="true"></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
