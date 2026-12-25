@@ -1,4 +1,4 @@
-# Jerai Climb
+# Lumba Jerai
 
 A driving game on the real 12 km road up Gunung Jerai, Kedah, in a Perodua Bezza. English and Bahasa Melayu.
 
