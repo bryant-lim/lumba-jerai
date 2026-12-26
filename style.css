@@ -1,5 +1,6 @@
 :root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--bg:#f4f5f6;--card:rgba(250,251,252,.93);--ink:#171a20;--mute:#5c5e62;--line:#dcdfe3;--fill:#e8eaed;--blue:#3e6ae1;--red:#d5121e;--viz:#eceff2;color-scheme:light}
 :root.dark{--bg:#111315;--card:rgba(23,26,30,.93);--ink:#eef1f4;--mute:#9aa3ac;--line:#30353b;--fill:#2a2f35;--blue:#5b86f5;--viz:#15181c;color-scheme:dark}
+:where(:not(input)){touch-action:manipulation}/* no double-tap zoom anywhere; scrolling still works */.zoomed canvas#view{touch-action:pinch-zoom!important}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#0d1013;color:var(--ink);font:500 16px/1.45 Figtree,system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 [hidden]{display:none!important}
