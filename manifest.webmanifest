@@ -15,17 +15,17 @@
  "theme_color": "#0d1013",
  "icons": [
   {
-   "src": "icons/icon-192.png",
+   "src": "icons/bezza-192.png",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "icons/icon-512.png",
+   "src": "icons/bezza-512.png",
    "sizes": "512x512",
    "type": "image/png"
   },
   {
-   "src": "icons/icon-512.png",
+   "src": "icons/bezza-maskable-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
