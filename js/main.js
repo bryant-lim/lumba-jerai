@@ -13,6 +13,7 @@ import { roast, roastHead } from './roast.js';
 import { prepare } from './engine.js';
 import { shellGeometry } from './shell.js';
 import { Vehicle } from './physics.js';
+import { fullButton } from './full.js';
 import { Autopilot, Traffic, Viz, PROFILES } from './fsd.js';
 import { Sound } from './audio.js';
 import { Smoke, Skids, Post, Pip } from './fx.js';
@@ -77,7 +78,7 @@ class App {
     if (r.roast) $('rst').textContent = r.roast;
   }
   toMenu() { this.state = 'menu'; this.phase = ''; $('hud').hidden = true; $('menu').hidden = false; this.ps = null; this.ap.on = false; this.traffic.on = false; this.ghost.visible = false; document.body.classList.remove('vision'); this.paused = false; this.apply(true); this.ui.pane(); }
-  pause() { if (this.state !== 'drive' || this.phase === 'done') return; this.paused = !this.paused; if (!this.paused) return this.ui.close(); this.ui.modal(`<h2>Paused</h2><div class="btns" style="grid-template-columns:1fr"><button data-m="go" class="pri">Resume</button><button data-m="re">Restart</button><button data-m="menu">Back to menu</button></div>`, k => { this.ui.close(); this.paused = false; if (k === 're') this.start(); if (k === 'menu') this.toMenu(); }); }
+  pause() { if (this.state !== 'drive' || this.phase === 'done') return; this.paused = !this.paused; if (!this.paused) return this.ui.close(); this.ui.modal(`<h2>Paused</h2><div class="btns" style="grid-template-columns:1fr"><button data-m="go" class="pri">Resume</button><button data-m="re">Restart</button>${fullButton()}<button data-m="menu">Back to menu</button></div>`, k => { this.ui.close(); this.paused = false; if (k === 're') this.start(); if (k === 'menu') this.toMenu(); }); }
   skyDialog() { const S = this.ui.s, W = Object.entries(WX); this.ui.modal(`<h2>Time and weather</h2><h3>Source</h3><div class="btns" style="margin-top:0"><button data-m="live" ${S.live ? 'class="pri"' : ''}>Live at Jerai</button></div><h3>Time</h3><input type="range" id="qh" min="0" max="23.75" step=".25" value="${S.hour}" aria-label="Time of day"><p id="qt">${hhmm(S.hour)}</p><h3>Weather</h3><div class="btns" style="margin-top:0">${W.map(([k, w]) => `<button data-m="w-${k}" ${!S.live && S.wx === k ? 'class="pri"' : ''}>${w.n}</button>`).join('')}</div><div class="btns"><button data-m="x" class="pri">Done</button></div>`, k => { if (k === 'live') S.live = true; else if (k[0] === 'w') { S.live = false; S.wx = k.slice(2); } this.ui.save(); this.apply(); if (k === 'x') { this.ui.close(); this.hold = false; } else this.skyDialog(); }); this.hold = true; $('qh').oninput = e => { S.hour = +e.target.value; S.live = false; $('qt').textContent = hhmm(S.hour); this.ui.save(); this.apply(); }; }
   // ---- input ----
   action(a) {

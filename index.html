@@ -5,9 +5,17 @@
 <title>Lumba Jerai</title>
 <meta name="claude:search" content="A 3D driving and hill-climb racing game set on the real road up Gunung Jerai in Kedah, Malaysia, driven in a Perodua Bezza. Players race a time trial or free roam from the foot to the summit, with live or custom time and weather, drift mode, a Self Drive mode with a blue path, drone and driver cameras, car colours, English and Bahasa Melayu, and a shareable photo card for each run. Also called: touge game, hill climb simulator, car game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d1013">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lumba Jerai">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=482ad186">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","./js/atmos.js":"./js/atmos.js?v=482ad186","./js/audio.js":"./js/audio.js?v=482ad186","./js/car.js":"./js/car.js?v=482ad186","./js/drift.js":"./js/drift.js?v=482ad186","./js/driver.js":"./js/driver.js?v=482ad186","./js/engine.js":"./js/engine.js?v=482ad186","./js/flora.js":"./js/flora.js?v=482ad186","./js/fsd.js":"./js/fsd.js?v=482ad186","./js/fx.js":"./js/fx.js?v=482ad186","./js/i18n.js":"./js/i18n.js?v=482ad186","./js/main.js":"./js/main.js?v=482ad186","./js/map.js":"./js/map.js?v=482ad186","./js/physics.js":"./js/physics.js?v=482ad186","./js/radio.js":"./js/radio.js?v=482ad186","./js/roast.js":"./js/roast.js?v=482ad186","./js/shell.js":"./js/shell.js?v=482ad186","./js/ui.js":"./js/ui.js?v=482ad186","./js/util.js":"./js/util.js?v=482ad186","./js/world.js":"./js/world.js?v=482ad186"}}</script>
+<link rel="stylesheet" href="style.css?v=56834292">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","./js/atmos.js":"./js/atmos.js?v=56834292","./js/audio.js":"./js/audio.js?v=56834292","./js/car.js":"./js/car.js?v=56834292","./js/drift.js":"./js/drift.js?v=56834292","./js/driver.js":"./js/driver.js?v=56834292","./js/engine.js":"./js/engine.js?v=56834292","./js/flora.js":"./js/flora.js?v=56834292","./js/fsd.js":"./js/fsd.js?v=56834292","./js/full.js":"./js/full.js?v=56834292","./js/fx.js":"./js/fx.js?v=56834292","./js/i18n.js":"./js/i18n.js?v=56834292","./js/main.js":"./js/main.js?v=56834292","./js/map.js":"./js/map.js?v=56834292","./js/physics.js":"./js/physics.js?v=56834292","./js/radio.js":"./js/radio.js?v=56834292","./js/roast.js":"./js/roast.js?v=56834292","./js/shell.js":"./js/shell.js?v=56834292","./js/ui.js":"./js/ui.js?v=56834292","./js/util.js":"./js/util.js?v=56834292","./js/world.js":"./js/world.js?v=56834292"}}</script>
 </head>
 <body>
 <canvas id="view" aria-label="3D view of the road"></canvas>
@@ -18,7 +26,7 @@
   <header><div id="lang" data-nt><button data-l="en" aria-label="English">EN</button><button data-l="ms" aria-label="Bahasa Melayu">BM</button></div><h1>Lumba Jerai</h1><p id="now" data-nt></p></header>
   <nav id="tabs" role="tablist"></nav>
   <div id="pane"></div>
-  <footer><button id="go" class="pri">Drive</button></footer>
+  <footer><span id="fs"></span><button id="go" class="pri">Drive</button></footer>
 </section>
 
 <div id="hud" hidden>
@@ -38,6 +46,6 @@
 </div>
 
 <div id="modal" hidden><div class="box" role="dialog" aria-modal="true"></div></div>
-<script type="module" src="js/main.js?v=482ad186"></script>
+<script type="module" src="js/main.js?v=56834292"></script>
 </body>
 </html>

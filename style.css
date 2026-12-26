@@ -19,7 +19,7 @@ p,small,.mute{color:var(--mute)}
 #tabs{display:flex;gap:2px;padding:0 16px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 #tabs button{flex:none;background:none;border-radius:0;padding:0 9px;color:var(--mute);font-size:15px;border-bottom:3px solid transparent}#tabs button[aria-selected=true]{color:var(--ink);border-color:var(--blue)}
 #pane{flex:1;overflow-y:auto;padding:4px 24px 20px;user-select:text;-webkit-user-select:text}
-#menu footer{padding:14px 24px 18px;border-top:1px solid var(--line)}#go{width:100%;min-height:52px;font-size:18px}
+#menu footer{padding:14px 24px 18px;border-top:1px solid var(--line)}#go{flex:1 1 130px;min-height:52px;font-size:18px}#menu footer{display:flex;flex-wrap:wrap;gap:8px}#fs{flex:0 1 auto;min-height:52px}.steps{margin:14px 0;padding-left:22px;display:grid;gap:10px}.steps svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .seg{display:flex;background:var(--fill);border-radius:10px;padding:3px;gap:2px}.seg button{flex:1;min-height:42px;padding:0 6px;background:none;color:var(--mute);font-size:15px;border-radius:8px}.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}:root.dark .seg button[aria-pressed=true]{background:#454c55}
 .opts{display:grid;gap:8px}.opts button{display:grid;grid-template-columns:1fr auto;text-align:left;padding:10px 14px;min-height:56px;align-items:center;border:2px solid transparent;gap:0 10px}.opts button small{grid-column:1;font-weight:500;font-size:14px}.opts button em{grid-row:1/3;grid-column:2;font-style:normal;color:var(--mute);font-weight:600}.opts button[aria-pressed=true]{border-color:var(--blue);background:var(--bg)}
 .two{grid-template-columns:repeat(2,minmax(0,1fr))}.two button{display:block;min-height:46px;padding:8px 12px}
@@ -77,9 +77,12 @@ a.btn{display:grid;place-items:center;min-height:48px;border-radius:12px;backgro
 @media(max-height:560px) and (orientation:landscape){
  #menu{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,164px) minmax(0,1fr);left:calc(10px + var(--sl));top:calc(10px + env(safe-area-inset-top));bottom:calc(10px + env(safe-area-inset-bottom));width:min(540px,calc(72vw - var(--sl)));border-radius:16px}
  #menu header{grid-area:1/1/3/2;display:block;padding:14px 10px 0 16px}#menu h1{font-size:25px}#menu header p{font-size:14px;line-height:1.35;margin-top:6px}#lang{margin:10px 0 0 -8px}
- #menu footer{grid-area:3/1;border:0;padding:8px 10px 14px 16px}#go{min-height:50px}
+ #menu footer{grid-area:3/1;border:0;padding:8px 10px 14px 16px}#go{min-height:50px;flex:1 1 100%}#fs{flex:1 1 100%;min-height:44px}
  #tabs{grid-area:1/2;padding:0 8px;border-left:1px solid var(--line)}#pane{grid-area:2/2/4/3;padding:8px 16px 16px;border-left:1px solid var(--line)}#pane>h3:first-child{margin-top:6px}h3{margin:14px 0 6px}
  #modal{padding:10px calc(10px + var(--sr)) 10px calc(10px + var(--sl))}.box{padding:16px 18px;max-height:calc(100dvh - 20px)}
  .box:has(>img){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:18px;align-content:start;width:min(760px,100%)}.box:has(>img)>*{grid-column:1}.box>img{grid-column:2!important;grid-row:1/span 8;margin:0;align-self:start}.box:has(>img) .big{font-size:40px}.box:has(>img) .btns{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}.box:has(>img) .btns button{padding:0 6px}
 }
 @media(max-width:700px) and (max-height:560px) and (orientation:landscape){#menu{grid-template-columns:minmax(0,132px) minmax(0,1fr);width:calc(80vw - var(--sl))}#menu header{padding-left:12px}#menu footer{padding-left:12px}#menu h1{font-size:23px}#pane{padding-inline:12px}#tabs{padding:0 4px}#tabs button{padding:0 7px;font-size:14px}.seg button{font-size:13px;padding:0 2px;letter-spacing:-.01em}.keys{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 10px;font-size:14px}}
+
+@media(max-height:560px){.steps{margin:6px 0;gap:3px}.steps~.note{margin:4px 0 0}.steps~.btns{margin-top:8px}}
+@media(display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}
