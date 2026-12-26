@@ -98,3 +98,7 @@ body.vision #rank{color:var(--ink)}
 .pl{list-style:none;margin:0;padding:0}.pl li{display:flex;align-items:center;gap:9px;min-height:44px;border-bottom:1px solid var(--line)}.pl i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px var(--line);flex:none}.pl b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl span{color:var(--mute);font-size:14px;flex:1;white-space:nowrap}.pl small{font-variant-numeric:tabular-nums}.pl button{min-height:36px;min-width:40px;padding:0;background:none;color:var(--mute)}
 .sum{display:flex;align-items:center;gap:10px;min-height:44px}.sum p{flex:1;color:var(--ink);font-size:15px}.sum button{min-height:40px}#pane [data-r=leave]{margin-top:18px}
 @media(max-width:900px),(max-height:560px){#rank{font-size:14px;margin-top:5px;gap:2px}#rank .far{display:none}#rank b{max-width:104px}.inroom #drift{right:190px}.tag{font-size:13px;padding:4px 7px}}
+/* no Self Drive in rooms: the card is just the speed */
+.inroom .fsd{display:none}.inroom #card{width:230px}
+@media(max-width:900px),(max-height:560px){.inroom #card,.inroom #card.off,.inroom #card.cab{display:block;width:104px;height:104px}.inroom .top{height:104px;padding:8px 10px 8px 12px}}
+@media(max-width:640px) and (orientation:portrait){.inroom #card{top:calc(10px + env(safe-area-inset-top))}.inroom #hud #map{top:calc(124px + env(safe-area-inset-top))}.inroom #prog{top:calc(236px + env(safe-area-inset-top))}.inroom #race{top:calc(74px + env(safe-area-inset-top))}}
