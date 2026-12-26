@@ -14,8 +14,8 @@
 <link rel="apple-touch-icon" href="icons/bezza-180.png">
 <link rel="icon" type="image/png" href="icons/bezza-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=9216ed0c">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","./js/atmos.js":"./js/atmos.js?v=9216ed0c","./js/audio.js":"./js/audio.js?v=9216ed0c","./js/car.js":"./js/car.js?v=9216ed0c","./js/drift.js":"./js/drift.js?v=9216ed0c","./js/driver.js":"./js/driver.js?v=9216ed0c","./js/engine.js":"./js/engine.js?v=9216ed0c","./js/flora.js":"./js/flora.js?v=9216ed0c","./js/fsd.js":"./js/fsd.js?v=9216ed0c","./js/full.js":"./js/full.js?v=9216ed0c","./js/fx.js":"./js/fx.js?v=9216ed0c","./js/i18n.js":"./js/i18n.js?v=9216ed0c","./js/main.js":"./js/main.js?v=9216ed0c","./js/map.js":"./js/map.js?v=9216ed0c","./js/names.js":"./js/names.js?v=9216ed0c","./js/physics.js":"./js/physics.js?v=9216ed0c","./js/radio.js":"./js/radio.js?v=9216ed0c","./js/roast.js":"./js/roast.js?v=9216ed0c","./js/shell.js":"./js/shell.js?v=9216ed0c","./js/ui.js":"./js/ui.js?v=9216ed0c","./js/util.js":"./js/util.js?v=9216ed0c","./js/world.js":"./js/world.js?v=9216ed0c"}}</script>
+<link rel="stylesheet" href="style.css?v=4053baf6">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","./js/atmos.js":"./js/atmos.js?v=4053baf6","./js/audio.js":"./js/audio.js?v=4053baf6","./js/car.js":"./js/car.js?v=4053baf6","./js/drift.js":"./js/drift.js?v=4053baf6","./js/driver.js":"./js/driver.js?v=4053baf6","./js/engine.js":"./js/engine.js?v=4053baf6","./js/flora.js":"./js/flora.js?v=4053baf6","./js/fsd.js":"./js/fsd.js?v=4053baf6","./js/full.js":"./js/full.js?v=4053baf6","./js/fx.js":"./js/fx.js?v=4053baf6","./js/i18n.js":"./js/i18n.js?v=4053baf6","./js/main.js":"./js/main.js?v=4053baf6","./js/map.js":"./js/map.js?v=4053baf6","./js/names.js":"./js/names.js?v=4053baf6","./js/net.js":"./js/net.js?v=4053baf6","./js/physics.js":"./js/physics.js?v=4053baf6","./js/radio.js":"./js/radio.js?v=4053baf6","./js/rivals.js":"./js/rivals.js?v=4053baf6","./js/roast.js":"./js/roast.js?v=4053baf6","./js/shell.js":"./js/shell.js?v=4053baf6","./js/ui.js":"./js/ui.js?v=4053baf6","./js/util.js":"./js/util.js?v=4053baf6","./js/world.js":"./js/world.js?v=4053baf6"}}</script>
 </head>
 <body>
 <canvas id="view" aria-label="3D view of the road"></canvas>
@@ -30,13 +30,14 @@
 </section>
 
 <div id="hud" hidden>
+  <div id="tags" data-nt></div>
   <div id="card" class="off">
     <div class="top"><div id="gear" data-nt><b data-g="P">P</b><b data-g="R">R</b><b data-g="N">N</b><b data-g="D">D</b></div><div class="spd"><span id="kmh" data-nt>0</span><small>km/h</small></div><div class="lim" aria-label="Speed limit"><span id="lim">60</span></div></div>
     <div id="viz"></div>
     <div class="fsd"><button id="fsd" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="2.4"/><path d="M3 11c4-1.6 14-1.6 18 0M10.4 14.2 8 20.2M13.6 14.2 16 20.2"/></svg><span id="fsdT" data-nt>Start Self Drive</span><kbd data-nt>F</kbd></button>
     <div class="prof"><button id="pm" aria-label="Slower driving profile">−<kbd data-nt>Q</kbd></button><span id="pn" data-nt>Standard</span><button id="pp" aria-label="Faster driving profile">+<kbd data-nt>E</kbd></button></div></div>
   </div>
-  <div id="race" data-nt><div id="clock">0:00.000</div><div id="split"></div></div>
+  <div id="race" data-nt><div id="clock">0:00.000</div><div id="split"></div><ol id="rank"></ol></div>
   <div id="prog"><svg id="elev" viewBox="0 0 600 60" preserveAspectRatio="none"></svg><i id="dot"></i><div class="row" data-nt><span id="alt"></span><span id="place"></span><span id="left"></span></div></div>
   <button id="map" aria-label="Open the route map"><canvas id="mapC"></canvas><kbd data-nt>G</kbd></button>
   <div id="toast" data-nt role="status"></div><div id="drift" data-nt hidden><b></b><span></span></div>
@@ -46,6 +47,6 @@
 </div>
 
 <div id="modal" hidden><div class="box" role="dialog" aria-modal="true"></div></div>
-<script type="module" src="js/main.js?v=9216ed0c"></script>
+<script type="module" src="js/main.js?v=4053baf6"></script>
 </body>
 </html>
