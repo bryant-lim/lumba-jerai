@@ -19,6 +19,7 @@ p,small,.mute{color:var(--mute)}
 #menu header{padding:22px 24px 12px}#menu header p{margin-top:6px}
 #tabs{display:flex;gap:2px;padding:0 16px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 #tabs button{flex:none;background:none;border-radius:0;padding:0 9px;color:var(--mute);font-size:15px;border-bottom:3px solid transparent}#tabs button[aria-selected=true]{color:var(--ink);border-color:var(--blue)}
+#tabs{justify-content:space-between}#tabs button{flex:0 1 auto;max-width:116px;padding:4px clamp(4px,1.6vw,8px);line-height:1.18;min-height:48px;text-align:center}
 #pane{flex:1;overflow-y:auto;padding:4px 24px 20px;user-select:text;-webkit-user-select:text}
 #menu footer{padding:14px 24px 18px;border-top:1px solid var(--line)}#go{flex:1 1 130px;min-height:52px;font-size:18px}#menu footer{display:flex;flex-wrap:wrap;gap:8px}#fs{flex:0 1 auto;min-height:52px}.steps{margin:14px 0;padding-left:22px;display:grid;gap:10px}.steps svg{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .seg{display:flex;background:var(--fill);border-radius:10px;padding:3px;gap:2px}.seg button{flex:1;min-height:42px;padding:0 6px;background:none;color:var(--mute);font-size:15px;border-radius:8px}.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}:root.dark .seg button[aria-pressed=true]{background:#454c55}
@@ -103,3 +104,4 @@ body.vision #rank{color:var(--ink)}
 .inroom .fsd{display:none}.inroom #card{width:230px}
 @media(max-width:900px),(max-height:560px){.inroom #card,.inroom #card.off,.inroom #card.cab{display:block;width:104px;height:104px}.inroom .top{height:104px;padding:8px 10px 8px 12px}}
 @media(max-width:640px) and (orientation:portrait){.inroom #card{top:calc(10px + env(safe-area-inset-top))}.inroom #hud #map{top:calc(124px + env(safe-area-inset-top))}.inroom #prog{top:calc(236px + env(safe-area-inset-top))}.inroom #race{top:calc(74px + env(safe-area-inset-top))}}
+@media(max-width:380px){#tabs{padding:0 10px;gap:0}#tabs button{font-size:14px;padding:4px 3px;max-width:104px}}

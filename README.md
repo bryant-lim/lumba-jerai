@@ -8,7 +8,7 @@ Three modes: a time trial to the summit, a downhill race from the summit to the 
 
 ## Racing with friends
 
-Open the **Friends** tab, create a room and send the code or the invite link. Up to 6 players. The host picks the race, the handling, the time and the weather, and whether cars can touch. Self Drive is off in rooms.
+Open the **Play with friends** tab, create a room and send the code or the invite link. Up to 6 players. The host picks the race, the handling, the time and the weather, and whether cars can touch. Self Drive is off in rooms.
 
 - Browsers connect straight to each other (WebRTC). The host's browser is the hub: it owns the settings, the start signal and the results, and passes positions on. If the host leaves, the room closes. Someone who loses the connection has 45 seconds to come back to the same place.
 - PeerJS's free public server introduces the browsers to each other. No game data goes through it. To use your own server, change `OPT` in `js/net.js`.
