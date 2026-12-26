@@ -1,3 +1,4 @@
+import { funnyName, oldGuest } from './names.js';
 // Menu, HUD, dialogs and the photo card.
 import { fullButton, fullTap } from './full.js';
 import { clamp, fmtTime, esc } from './util.js';
@@ -16,7 +17,7 @@ export const stageDir = s => s.b > s.a ? 1 : -1;
 export const STARTS = [['Guar Chempedak', 40], ['Kaki Gunung', 1150], ['Tangga Kenari lay-by', 3943], ['Muzium Perhutanan', 7868], ['Jerai Hill Resort', 9610], ['Puncak Jerai (downhill)', 11990]];
 const KEY = 'jerai.v1', IC = { radio: '<path d="M4 9h16v11H4zM6 9l11-5"/><circle cx="9" cy="14.500" r="2.6"/><path d="M15 13h3M15 16h3"/>', cam: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/>', lamp: '<path d="M10 6c-5 0-7 3-7 6s2 6 7 6zM14 7l6-1M14 11h7M14 15l6 2"/>', horn: '<path d="M4 10v4h4l7 4V6l-7 4zM18 9c1.5 1.5 1.5 4.5 0 6"/>', reset: '<path d="M5 12a7 7 0 1 0 2.5-5.300M5 4v4h4"/>', drift: '<path d="M4 18c3-8 7-3 9-8 1-3 3-5 7-5M8 20c3-7 6-3 9-8"/>', sky: '<circle cx="9" cy="9" r="3.5"/><path d="M9 2v1.500M2 9h1.500M4 4l1 1M14 4l-1 1M8 19h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9 1 3 3 0 0 0 0 6z"/>', pause: '<path d="M8 5v14M16 5v14"/>' };
 export class UI {
-  constructor(app) { this.app = app; let s = {}; try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { } this.s = Object.assign({ mode: 'trial', stage: 'full', dstage: 'dfull', start: 0, drift: false, nick: '', color: PAINTS[3][1], metal: PAINTS[3][2], finish: 'gloss', live: true, hour: 8, wx: 'partly', traffic: true, vol: .8, rvol: .7, radio: false, lang: /^ms/i.test(navigator.language) ? 'ms' : 'en', quality: 'auto', prof: 2, mph: 0, best: {}, pid: Math.random().toString(36).slice(2, 10) }, s); this.tab = 'Drive'; setLang(this.s.lang); this.build(); this.initSave(); }
+  constructor(app) { this.app = app; let s = {}; try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { } this.s = Object.assign({ mode: 'trial', stage: 'full', dstage: 'dfull', start: 0, drift: false, nick: '', color: PAINTS[3][1], metal: PAINTS[3][2], finish: 'gloss', live: true, hour: 8, wx: 'partly', traffic: true, vol: .8, rvol: .7, radio: false, lang: /^ms/i.test(navigator.language) ? 'ms' : 'en', quality: 'auto', prof: 2, mph: 0, best: {}, pid: Math.random().toString(36).slice(2, 10) }, s); if (oldGuest(this.s.nick)) { this.s.nick = funnyName(this.s.lang); this.save(); } this.tab = 'Drive'; setLang(this.s.lang); this.build(); this.initSave(); }
   save() { try { localStorage.setItem(KEY, JSON.stringify(this.s)); } catch { } }
   // on claude.ai a page saves files through this; on a normal web host the browser does it directly
   async initSave() { try { this.host = window.claude?.use ? 'claude' : 'web'; if (this.host === 'claude') this.dl = await window.claude.use('downloads'); } catch { } }
