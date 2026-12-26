@@ -42,7 +42,8 @@ vec3 kS(sampler2D t, vec2 u, vec2 a, vec2 b){ return textureGrad(t,u,a,b).rgb; }
 void kMask(){ vec3 o=vO, n=vOn; float X=abs(o.x); vec2 u,a,b; const vec2 S=vec2(${(K / W).toFixed(6)},${(K / H).toFixed(6)}); float yy=1.-(1.6-o.y)*S.y; bool mir=X>.76&&o.y>.9&&o.z>.3; kOk=true;
   bool nose=abs(o.z)>1.8&&X<.60; if(nose||abs(n.z)>abs(n.x)*.95){ bool f=nose?o.z>0.:n.z>0.; u=vec2((f?4.:516.)/${W}.+X*S.x, yy-.5); a=vec2(sign(o.x)*dFdx(o.x)*S.x,dFdx(o.y)*S.y); b=vec2(sign(o.x)*dFdy(o.x)*S.x,dFdy(o.y)*S.y); kOk=mir?!f:(f?(o.y<.9?o.z>1.3:o.z>0.):(o.y<1.02?o.z<-1.45:o.z<-.8)); }
   else { u=vec2((2.15-o.z)*S.x, yy-3./${H}.); a=vec2(-dFdx(o.z)*S.x,dFdx(o.y)*S.y); b=vec2(-dFdy(o.z)*S.x,dFdy(o.y)*S.y); kOk=!mir&&X>.4; }
-  if(kOk){ kA=kS(mA,u,a,b); kB=kS(mB,u,a,b); kC=kS(mC,u,a,b); kD=kS(mD,u,a,b); } else { kA=kB=kC=kD=vec3(0.); } }`;
+  if(kOk){ kA=kS(mA,u,a,b); kB=kS(mB,u,a,b); kC=kS(mC,u,a,b); kD=kS(mD,u,a,b); } else { kA=kB=kC=kD=vec3(0.); }
+  if(o.y>.95&&o.z>1.05&&o.z<1.36&&X<.60){ float x2=X*X, gz=o.z-(1.2763-.1832*x2-.3344*x2*x2); kA.g=max(step(gz,-.03)*kA.g,1.-smoothstep(.004,.008,gz)); if(kA.r<=.5&&gz>.008) kA.g=0.; } }`; // the strip between glass and bonnet is black plastic, the bonnet edge is paint
 function patch(m, uni, frag, key) {
   m.onBeforeCompile = s => { const t = maskTex(); Object.assign(s.uniforms, { mA: { value: t[0] }, mB: { value: t[1] }, mC: { value: t[2] }, mD: { value: t[3] }, uCab: G.uCab, lv: uni }); s.vertexShader = s.vertexShader.replace('#include <common>', VP).replace('#include <begin_vertex>', VB); s.fragmentShader = s.fragmentShader.replace('#include <common>', FP); for (const [a, b] of frag) s.fragmentShader = s.fragmentShader.replace(`#include <${a}>`, b); };
   m.customProgramCacheKey = () => 'shell' + key; return m;
