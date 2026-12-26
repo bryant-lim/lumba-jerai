@@ -14,8 +14,8 @@
 <link rel="apple-touch-icon" href="icons/bezza-180.png">
 <link rel="icon" type="image/png" href="icons/bezza-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=82ff9cf3">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","./js/atmos.js":"./js/atmos.js?v=82ff9cf3","./js/audio.js":"./js/audio.js?v=82ff9cf3","./js/car.js":"./js/car.js?v=82ff9cf3","./js/drift.js":"./js/drift.js?v=82ff9cf3","./js/driver.js":"./js/driver.js?v=82ff9cf3","./js/engine.js":"./js/engine.js?v=82ff9cf3","./js/flora.js":"./js/flora.js?v=82ff9cf3","./js/fsd.js":"./js/fsd.js?v=82ff9cf3","./js/full.js":"./js/full.js?v=82ff9cf3","./js/fx.js":"./js/fx.js?v=82ff9cf3","./js/i18n.js":"./js/i18n.js?v=82ff9cf3","./js/main.js":"./js/main.js?v=82ff9cf3","./js/map.js":"./js/map.js?v=82ff9cf3","./js/names.js":"./js/names.js?v=82ff9cf3","./js/net.js":"./js/net.js?v=82ff9cf3","./js/physics.js":"./js/physics.js?v=82ff9cf3","./js/radio.js":"./js/radio.js?v=82ff9cf3","./js/rivals.js":"./js/rivals.js?v=82ff9cf3","./js/roast.js":"./js/roast.js?v=82ff9cf3","./js/shell.js":"./js/shell.js?v=82ff9cf3","./js/thumbs.js":"./js/thumbs.js?v=82ff9cf3","./js/ui.js":"./js/ui.js?v=82ff9cf3","./js/util.js":"./js/util.js?v=82ff9cf3","./js/world.js":"./js/world.js?v=82ff9cf3"}}</script>
+<link rel="stylesheet" href="style.css?v=56f8c829">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/","./js/atmos.js":"./js/atmos.js?v=56f8c829","./js/audio.js":"./js/audio.js?v=56f8c829","./js/car.js":"./js/car.js?v=56f8c829","./js/drift.js":"./js/drift.js?v=56f8c829","./js/driver.js":"./js/driver.js?v=56f8c829","./js/engine.js":"./js/engine.js?v=56f8c829","./js/flora.js":"./js/flora.js?v=56f8c829","./js/fsd.js":"./js/fsd.js?v=56f8c829","./js/full.js":"./js/full.js?v=56f8c829","./js/fx.js":"./js/fx.js?v=56f8c829","./js/i18n.js":"./js/i18n.js?v=56f8c829","./js/main.js":"./js/main.js?v=56f8c829","./js/map.js":"./js/map.js?v=56f8c829","./js/names.js":"./js/names.js?v=56f8c829","./js/net.js":"./js/net.js?v=56f8c829","./js/physics.js":"./js/physics.js?v=56f8c829","./js/radio.js":"./js/radio.js?v=56f8c829","./js/rivals.js":"./js/rivals.js?v=56f8c829","./js/roast.js":"./js/roast.js?v=56f8c829","./js/shell.js":"./js/shell.js?v=56f8c829","./js/thumbs.js":"./js/thumbs.js?v=56f8c829","./js/ui.js":"./js/ui.js?v=56f8c829","./js/util.js":"./js/util.js?v=56f8c829","./js/world.js":"./js/world.js?v=56f8c829"}}</script>
 </head>
 <body>
 <canvas id="view" aria-label="3D view of the road"></canvas>
@@ -43,10 +43,10 @@
   <div id="toast" data-nt role="status"></div><div id="drift" data-nt hidden><b></b><span></span></div>
   <div id="dock"></div>
   <div id="count" data-nt></div>
-  <div id="touch" hidden><div id="steer"><button id="tL" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="tR" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="pedals"><button id="tH">Hand&shy;brake</button><button id="tB">Brake</button><button id="tG">Go</button></div></div>
+  <div id="touch" hidden><div id="stick" hidden><i></i></div><div id="steer"><button id="tL" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="tR" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="pedals"><button id="tH">Hand&shy;brake</button><button id="tB">Brake</button><button id="tG">Go</button></div></div>
 </div>
 
 <div id="modal" hidden><div class="box" role="dialog" aria-modal="true"></div></div>
-<script type="module" src="js/main.js?v=82ff9cf3"></script>
+<script type="module" src="js/main.js?v=56f8c829"></script>
 </body>
 </html>
